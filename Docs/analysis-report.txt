@@ -1,0 +1,142 @@
+Bagian A: Sintaks dan Penamaan
+1.Analisis Error
+file SyntaxChecker.java sebelum perbaikan :
+
+public class syntaxchecker {
+    public static void main(String[] args) {
+        // Coba identifikasi kesalahan dalam kode berikut
+        int 2number = 10;
+        String first name = "Budi";
+        int class = 25;
+        System.out.println("Hello World")
+        boolean is Active = true;
+        double nilai rata = 85.5;
+    }
+}
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+setelah perbaikan :
+
+public class SyntaxChecker {
+    public static void main(String[] args) {
+        // Coba identifikasi kesalahan dalam kode berikut
+        int number = 10;
+        String firstname = "Budi";
+        int Class = 25;
+        System.out.println("Hello World");
+        boolean isActive = true;
+        double nilai_rata = 85.5;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Adapun 3 error yang saya temukan adalah
+1. penamaan public class tidak sesuai dengan nama file dimana file sebelum perbaikan menggunakan huruf kecil(syntaxchecker)semua sedangkan yang benar adalah SyntaxChecker.
+2. nama variabel int 2number tidak boleh diawali dengan angka dan tidak boleh menggunakan nama fungsi pada java contoh class sehingga yang benar adalah int number dan int Class(C menggunakan hurus kapital).
+3. nama variabel String dan boolean serta double tidak boleh menggunakan spasi harus disatukan contoh : String firstname dan double nilai_rata atau boolean isActive.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+2.Naming Convention
+ contoh 3 nama variabel :
+ - nomorIndukMahasiswa
+ - alamatRumah
+ - statusAktifKuliah
+ penamaan tersebut mengikuti aturan camelCase dengan baik karena aturan untuk camelCase adalah untuk variabel dan method (huruf pertama kecil).
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3. Class Naming
+akan terjadi error yang memberitahu agar class syntaxchecker seharusnya di deklarasikan pada file yang bernama syntaxchecker.java
+
+=============================================================================================================================================================================================================================================
+Bagian B: Tipe Data dan Casting
+1. Pemilihan Tipe Data
+pada pembagian jika kita menggunakan double maka ketika kita ingin membagi nilai yang hasilnya akan memiliki nilai koma seperti contoh 15/2 makanya hasil yang ditampilkan adalah 7.5
+tetapi jika kita menggunakan int makanya nilai dari komanya tida akan ditampilkan seperti contoh 15/2 adalah 7.5 karena kita menggunakan int maka hasilnya adalah 7
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+2. Data Loss Experiment
+konversi long ke int mengalami data loss paling signifikan karena terjadinya int oveflow.
+contoh output yang didapatkan ;
+Convert long to int :
+long = 2147483648 menjadi int = -2147483648
+Convert float to int :
+float = 34.56 menjadi int = 34
+Convert double to float :
+double = 123.45 menjadi float = 123.45
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3.Overflow Analysis
+hasil yang muncul : java: incompatible types: possible lossy conversion from int to byte
+mengapa?? karena rentang hanya -128 sampai 127 dan angka yang kita input adalah 300 dan 300 tidak termasuk kedalam rentang byte.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+4. Practical Impact
+konversi tipe data paling berisiko menyebabkan kesalahan adalah pada program DataLossStudy.
+contoh spesifik dari code :
+package Task3;
+
+public class DataLossStudy {
+    public static void main(String[] args) {
+        System.out.println("=== STUDI KASUS DATA LOSS ===");
+
+        // Kasus 1: Sistem Penilaian
+        System.out.println("1. Sistem Penilaian:");
+        double nilaiAsli = 87.65;
+        int nilaiHuruf = (int) nilaiAsli; // Data loss!
+
+        System.out.println("Nilai asli: " + nilaiAsli);
+        System.out.println("Nilai setelah casting ke int: " + nilaiHuruf);
+        System.out.println("Data yang hilang: " + (nilaiAsli - nilaiHuruf));
+
+        // Kasus 2: Populasi Negara
+        System.out.println("\\n2. Data Populasi:");
+        long populasiIndonesia = 273_523_615L; // 273 juta+
+        int populasiInt = (int) populasiIndonesia; // Overflow!
+
+        System.out.println("Populasi asli (long): " + populasiIndonesia);
+        System.out.println("Populasi setelah casting ke int: " + populasiInt);
+
+        // TODO: Buat 3 skenario lagi yang mendemonstrasikan data loss:
+        // - Konversi mata uang (rupiah ke dollar dengan presisi)
+        System.out.println("3. Konversi mata uang(rupiah ke dollar)");
+        double Rupiah = 1730250;
+        double kursDollar = 16403.39;
+        int konversiInt = (int)Rupiah / (int)kursDollar;
+
+        System.out.println("Nilai Rupiah: Rp." + Rupiah);
+        System.out.println("Nilai setelah konversi ke Dollar: $" + konversiInt);
+        System.out.println("Data yang hilang: " + (Rupiah / kursDollar - konversiInt));
+        // - Pengukuran jarak GPS
+        System.out.println("4. Pengukuran jarak GPS:");
+        double JarakGps = 157.65;
+        int jarakUkur = (int) JarakGps;
+
+        System.out.println("Jarak GPS: " + JarakGps + "Km");
+        System.out.println("Nilai setelah casting ke int: " + jarakUkur);
+        System.out.println("Data yang hilang: " + (JarakGps - jarakUkur));
+        // - Perhitungan waktu dengan milidetik
+        System.out.println("5. Perhitungan waktu milidetik :");
+        long detik = 720_000_000L;
+        long Milidetik = 1000;
+        int nilaiMilidetik = (int) detik * (int) Milidetik;
+
+        System.out.println("Detik: " + detik );
+        System.out.println("Nilai setelah conversi Milidetik: " + nilaiMilidetik);
+        System.out.println("Data yang hilang: " + (detik - nilaiMilidetik));
+    }
+}
+
+=============================================================================================================================================================================================================================================
+Bagian C: Input/Output
+1. Scanner Implementation
+method Scanner yang digunakan :
+- scanner.nextLine() = digunakan untuk tipe data String yang memiliki sapasi atau tidak
+- scanner.nextInt() = digunakan untuk bilangan bulat
+- scanner.nextDouble() = digunakan untuk presisi atau nilai yang tiggi dan mengandung nilai koma
+- scanner.nextFloat() = digunakan untuk presisi atau nilai yang rendah dan mengandung nilai koma
+- scanner.nextBoolean() = digunakan untuk memberikan nilai true/false
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2. Input Validation
+jika kita memasukkan nilai diluar rentang 0-100 maka akan muncul informasi "nilai harus diantara 0-100" dan program akan menampilkan ulang informasi untuk menginput nilai,
+hal tersebut akan terus berulang nilai yang diinput berada dalam rentang 0-100.
